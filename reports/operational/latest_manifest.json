@@ -102,9 +102,9 @@
     "id": "6158731"
   },
   "start": "2020-01-01",
-  "end": "2026-12-01",
-  "requested_ontario_end": "2026-12-02",
-  "latest_pollution_hour_est": "2026-12-02 02:00:00",
+  "end": "2026-12-03",
+  "requested_ontario_end": "2026-12-04",
+  "latest_pollution_hour_est": "2026-12-04 02:00:00",
   "time_basis": "Fixed local standard time UTC-5, hour-ending intervals stored at interval starts",
   "source_priority": "NAPS 2020-2024 including its gaps; Ontario from 2025 onward; no overlap averaging",
   "ontario_station_id": "35125",
@@ -113,7 +113,7 @@
   "quality": [
     {
       "pollutant": "PM25",
-      "received_daily_rows": 2528,
+      "received_daily_rows": 2530,
       "quarantined_duplicate_dates": [
         "2020-06-22",
         "2022-04-21",
@@ -124,13 +124,13 @@
         "2026-09-05"
       ],
       "rejected_missing_or_negative_readings": 522,
-      "valid_hours": 59793,
+      "valid_hours": 59841,
       "units": "micrograms per cubic metre",
       "time_basis": "Hour-ending intervals in fixed EST (UTC-5), per CSV footer"
     },
     {
       "pollutant": "O3",
-      "received_daily_rows": 2528,
+      "received_daily_rows": 2530,
       "quarantined_duplicate_dates": [
         "2020-06-22",
         "2022-04-21",
@@ -141,13 +141,13 @@
         "2026-09-05"
       ],
       "rejected_missing_or_negative_readings": 799,
-      "valid_hours": 59516,
+      "valid_hours": 59564,
       "units": "parts per billion",
       "time_basis": "Hour-ending intervals in fixed EST (UTC-5), per CSV footer"
     },
     {
       "pollutant": "NO2",
-      "received_daily_rows": 2528,
+      "received_daily_rows": 2530,
       "quarantined_duplicate_dates": [
         "2020-06-22",
         "2022-04-21",
@@ -158,13 +158,13 @@
         "2026-09-05"
       ],
       "rejected_missing_or_negative_readings": 866,
-      "valid_hours": 59449,
+      "valid_hours": 59497,
       "units": "parts per billion",
       "time_basis": "Hour-ending intervals in fixed EST (UTC-5), per CSV footer"
     },
     {
       "pollutant": "SO2",
-      "received_daily_rows": 2528,
+      "received_daily_rows": 2530,
       "quarantined_duplicate_dates": [
         "2020-06-22",
         "2022-04-21",
@@ -175,7 +175,7 @@
         "2026-09-05"
       ],
       "rejected_missing_or_negative_readings": 2193,
-      "valid_hours": 58122,
+      "valid_hours": 58170,
       "units": "parts per billion",
       "time_basis": "Hour-ending intervals in fixed EST (UTC-5), per CSV footer"
     }
@@ -206,8 +206,8 @@
       "exactly_equal_hours": 40509
     }
   ],
-  "calendar_days": 2527,
-  "observed_target_days": 2388,
+  "calendar_days": 2529,
+  "observed_target_days": 2390,
   "missing_target_days": 139,
   "coverage_by_year": {
     "2020": {
@@ -235,13 +235,13 @@
       "complete_aqi_days": 356
     },
     "2026": {
-      "days": 335,
-      "complete_aqi_days": 322
+      "days": 337,
+      "complete_aqi_days": 324
     }
   },
   "hourly_file": "hourly_pollution_2020_latest.csv.gz",
-  "hourly_sha256": "e956debed44766f0d37b70796e29a2a0d57deb6ed7f38b8e0517ed21955930cb",
-  "prepared_sha256": "ccf3b5ee36172f92f9b631a6d52e51da1578ab873bffa2a09f1811866a9e8def",
+  "hourly_sha256": "8fc11515374b54415864d18c90cb8304458311ed5165807f7526c3de79fabbc8",
+  "prepared_sha256": "1f39b96f5f2cc4288811dcb2d917ad12ae77c7fab70cf3b9a3c8ec6b2e449445",
   "sources": [
     {
       "url": "https://data-donnees.az.ec.gc.ca/api/file?path=%2Fair%2Fmonitor%2Fnational-air-pollution-surveillance-naps-program%2FProgramInformation-InformationProgramme%2FStationsNAPS-StationsSNPA.csv",
@@ -433,32 +433,32 @@
       "bytes": 7137745
     },
     {
-      "url": "https://www.airqualityontario.com/history/searchResults.php?page=CSV&s_categoryId=Personal&s_stationId=35125&s_pollutantId=124&s_startDate=2020-01-01&s_endDate=2026-12-02&s_reportType=CSV",
-      "sha256": "5159086d77416b17b40e2cded8093551c4dcd1e676307c11a67304d6ada80d5a",
-      "downloaded_at": "2026-12-02T09:00:52.741129+00:00",
+      "url": "https://www.airqualityontario.com/history/searchResults.php?page=CSV&s_categoryId=Personal&s_stationId=35125&s_pollutantId=124&s_startDate=2020-01-01&s_endDate=2026-12-04&s_reportType=CSV",
+      "sha256": "ff33f881a65d7a183332a23aeac5d0d1b06969c45e1b71f1037794c21775392e",
+      "downloaded_at": "2026-12-04T09:10:33.583634+00:00",
       "last_modified": null,
-      "bytes": 245663
+      "bytes": 245878
     },
     {
-      "url": "https://www.airqualityontario.com/history/searchResults.php?page=CSV&s_categoryId=Personal&s_stationId=35125&s_pollutantId=122&s_startDate=2020-01-01&s_endDate=2026-12-02&s_reportType=CSV",
-      "sha256": "9b80bdda16af2b8f8b6be7d4aadefb899885a75306e2586aa15d1fe7f887d2f7",
-      "downloaded_at": "2026-12-02T09:00:57.369469+00:00",
+      "url": "https://www.airqualityontario.com/history/searchResults.php?page=CSV&s_categoryId=Personal&s_stationId=35125&s_pollutantId=122&s_startDate=2020-01-01&s_endDate=2026-12-04&s_reportType=CSV",
+      "sha256": "aad0f2dc8c601e34320070749974f7c70ca8e0de76dbf189f845df25436fddee",
+      "downloaded_at": "2026-12-04T09:10:38.904647+00:00",
       "last_modified": null,
-      "bytes": 234448
+      "bytes": 234613
     },
     {
-      "url": "https://www.airqualityontario.com/history/searchResults.php?page=CSV&s_categoryId=Personal&s_stationId=35125&s_pollutantId=36&s_startDate=2020-01-01&s_endDate=2026-12-02&s_reportType=CSV",
-      "sha256": "2fbb8f8bd7f692c93dbf87dcb0ab61fa767ae8560554c89a22aa95f356d694dc",
-      "downloaded_at": "2026-12-02T09:01:01.657327+00:00",
+      "url": "https://www.airqualityontario.com/history/searchResults.php?page=CSV&s_categoryId=Personal&s_stationId=35125&s_pollutantId=36&s_startDate=2020-01-01&s_endDate=2026-12-04&s_reportType=CSV",
+      "sha256": "a6717fc8e7d12325412cc853b460fba149cb617a2c94c90590a38e2c5b98ac2c",
+      "downloaded_at": "2026-12-04T09:10:44.040295+00:00",
       "last_modified": null,
-      "bytes": 352752
+      "bytes": 353047
     },
     {
-      "url": "https://www.airqualityontario.com/history/searchResults.php?page=CSV&s_categoryId=Personal&s_stationId=35125&s_pollutantId=9&s_startDate=2020-01-01&s_endDate=2026-12-02&s_reportType=CSV",
-      "sha256": "ab81217a494b9c5a97f4227f501b267b3554bea0bdf888f79e03bd6d175771c9",
-      "downloaded_at": "2026-12-02T09:01:05.835393+00:00",
+      "url": "https://www.airqualityontario.com/history/searchResults.php?page=CSV&s_categoryId=Personal&s_stationId=35125&s_pollutantId=9&s_startDate=2020-01-01&s_endDate=2026-12-04&s_reportType=CSV",
+      "sha256": "c1296f0aa929fb6d8342dc075a991a5a9f77a99eaa63e503be430b8b57f049ff",
+      "downloaded_at": "2026-12-04T09:10:48.796201+00:00",
       "last_modified": null,
-      "bytes": 283295
+      "bytes": 283553
     },
     {
       "url": "https://api.weather.gc.ca/collections/climate-hourly/items?f=json&CLIMATE_IDENTIFIER=6158731&LOCAL_YEAR=2020&limit=10000&properties=CLIMATE_IDENTIFIER%2CLOCAL_DATE%2CTEMP%2CTEMP_FLAG%2CRELATIVE_HUMIDITY%2CRELATIVE_HUMIDITY_FLAG%2CWIND_SPEED%2CWIND_SPEED_FLAG%2CSTATION_PRESSURE%2CSTATION_PRESSURE_FLAG%2CDEW_POINT_TEMP%2CDEW_POINT_TEMP_FLAG%2CVISIBILITY%2CVISIBILITY_FLAG%2CWIND_DIRECTION%2CWIND_DIRECTION_FLAG%2CWEATHER_ENG_DESC",
@@ -497,18 +497,18 @@
     },
     {
       "url": "https://api.weather.gc.ca/collections/climate-hourly/items?f=json&CLIMATE_IDENTIFIER=6158731&LOCAL_YEAR=2025&limit=10000&properties=CLIMATE_IDENTIFIER%2CLOCAL_DATE%2CTEMP%2CTEMP_FLAG%2CRELATIVE_HUMIDITY%2CRELATIVE_HUMIDITY_FLAG%2CWIND_SPEED%2CWIND_SPEED_FLAG%2CSTATION_PRESSURE%2CSTATION_PRESSURE_FLAG%2CDEW_POINT_TEMP%2CDEW_POINT_TEMP_FLAG%2CVISIBILITY%2CVISIBILITY_FLAG%2CWIND_DIRECTION%2CWIND_DIRECTION_FLAG%2CWEATHER_ENG_DESC",
-      "sha256": "8989a5552d801b15af7d06572d3c904e0bf1ebe74298e6e17f58786fc974e170",
-      "downloaded_at": "2026-12-02T09:01:07.741862+00:00",
+      "sha256": "50401ff2f07bbe280c08ef2bb63c51afb21ec026d98b3287d962e1d81e5f3dbb",
+      "downloaded_at": "2026-12-04T09:10:51.264874+00:00",
       "last_modified": null,
       "bytes": 4789276
     },
     {
       "url": "https://api.weather.gc.ca/collections/climate-hourly/items?f=json&CLIMATE_IDENTIFIER=6158731&LOCAL_YEAR=2026&limit=10000&properties=CLIMATE_IDENTIFIER%2CLOCAL_DATE%2CTEMP%2CTEMP_FLAG%2CRELATIVE_HUMIDITY%2CRELATIVE_HUMIDITY_FLAG%2CWIND_SPEED%2CWIND_SPEED_FLAG%2CSTATION_PRESSURE%2CSTATION_PRESSURE_FLAG%2CDEW_POINT_TEMP%2CDEW_POINT_TEMP_FLAG%2CVISIBILITY%2CVISIBILITY_FLAG%2CWIND_DIRECTION%2CWIND_DIRECTION_FLAG%2CWEATHER_ENG_DESC",
-      "sha256": "8091cca6de212eef4204f6ee4f422ad70e678208620c468d817c73f228fb6625",
-      "downloaded_at": "2026-12-02T09:01:08.956105+00:00",
+      "sha256": "c5fd5da886c5460295a51fc04bcf75935e14ca81ac821890483a94a655ace8ca",
+      "downloaded_at": "2026-12-04T09:10:53.022217+00:00",
       "last_modified": null,
-      "bytes": 4395053
+      "bytes": 4421245
     }
   ],
-  "prepared_at": "2026-12-02T09:01:09.828121+00:00"
+  "prepared_at": "2026-12-04T09:10:54.104444+00:00"
 }
