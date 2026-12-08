@@ -1,12 +1,6 @@
 {
-  "attempted_at": "2026-12-08T00:31:35.121843+00:00",
-  "publication_status": "current",
+  "attempted_at": "2026-12-08T22:24:23.983727+00:00",
+  "publication_status": "blocked",
   "contract_version": 1,
-  "origin": "2026-12-06",
-  "pollution_age_hours": 0.5332828908333334,
-  "issued_rows": 14,
-  "prospective_scores": 204,
-  "challenger_status": "issued",
-  "input_sha256": "0367137f5f1ed2acb9fb639220123d2ce2fb8a8fa7569eeac02ebd4bf4f1fc41",
-  "note": "First issuance retained; same-day forecasts excluded from prospective metrics; unverified truth can be revised"
+  "error": "ValueError: Unexpected Ontario hourly columns"
 }
