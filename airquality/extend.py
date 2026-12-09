@@ -238,7 +238,8 @@ def extend(end=None, raw_dir="data/raw", output_dir="data/processed", refresh=Fa
                 recent, info = read_ontario(content, pollutant, end)
                 break
             except ValueError as error:
-                if "Unexpected Ontario hourly columns" not in str(error) or attempt == 2:
+                invalid_header = "Unexpected Ontario hourly columns" in str(error)
+                if not invalid_header or attempt == 2:
                     raise
                 time.sleep(attempt + 1)
         sources.append(record)
