@@ -19,10 +19,14 @@ ahead** and turns each forecast into a decision aid:
 - a **forecast** and the **range** the real value should fall in 9 days out of 10;
 - the **chance** the day ends above AQI 50 (Moderate) or 100 (unhealthy for
   sensitive groups);
-- a plain **flag**: good for outdoor plans, heads-up, or unhealthy-air alert.
+- a plain **flag**: no elevated-AQI flag, heads-up, or unhealthy-air alert.
+  An unflagged outlook is not a safety assurance.
 
 It refreshes itself twice a day, records every forecast permanently, and scores each
 one once the real value is known.
+
+**Live dashboard:** hosted on Cloudflare. The deployment URL and configuration
+are managed separately from this repository; see [operations](docs/operations.md).
 
 **Start here:** the [notebook](AirQuality.ipynb) tells the whole story with charts.
 The **latest live outlook** is in
@@ -31,9 +35,10 @@ on the `data` branch.
 
 ## Results
 
-The model was chosen on 2024–2025 and then tested once on the **2026 retrospective period** (January 1–November 9, with all models
-scored on the same days). The final selection rule excludes 2026, but earlier
-design experiments inspected it, so this is not a perfectly blind holdout:
+The model was chosen on 2024–2025 and evaluated on the **2026 retrospective
+period** (January 1–November 9, with models scored on the same days). The final
+selection rule excludes 2026, but earlier design experiments inspected it, so
+this is not a perfectly blind holdout:
 
 | Days ahead | This model | Previous model | Naive guess | Less error than naive | Right AQI category |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -64,10 +69,10 @@ by 13% against the previous model; swapping the model type alone changed it by 2
 
 ![Average error on the validation years for each candidate](docs/images/model-ladder.png)
 
-**2. Wind, heat and season explain ordinary days.** Among days with valid AQI, 46% of calm days exceed AQI 50;
-on windy days 10%. Days with southerly wind average about 12 AQI points higher than days with
-northerly wind; this association does not prove causation. That is why the weather forecast for the target day is the main driver of the
-outlook from two days out.
+**2. Wind, heat and season explain ordinary days.** Among days with valid
+AQI, 46% of calm days exceed AQI 50, versus 10% of windy days. Southerly-wind
+days average about 12 AQI points higher than northerly-wind days; this does not
+prove causation. Forecast weather is an important input from two days ahead.
 
 ![Poor-air days by wind speed, wind direction and temperature](docs/images/weather-drivers.png)
 
