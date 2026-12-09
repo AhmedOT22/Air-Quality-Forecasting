@@ -267,7 +267,7 @@ if has_chance:
         primary.p_unhealthy_sensitive >= CUTOFFS["unhealthy_sensitive"]
     )
     c.metric(
-        f"{'Chance' if is_current else 'Archived chance'} above 50 · {next_row.Date:%b %d}",
+        f"Chance above 50{' (archive)' if not is_current else ''} · {next_row.Date:%b %d}",
         f"{next_row.p_moderate:.0%}",
         "Moderate or worse",
         delta_color="off",
