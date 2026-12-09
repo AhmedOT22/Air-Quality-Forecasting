@@ -25,8 +25,8 @@ ahead** and turns each forecast into a decision aid:
 It refreshes itself twice a day, records every forecast permanently, and scores each
 one once the real value is known.
 
-**Live dashboard:** hosted on Cloudflare. The deployment URL and configuration
-are managed separately from this repository; see [operations](docs/operations.md).
+**Live dashboard:** the Streamlit app (`app.py`) runs on Streamlit Community Cloud.
+**Notebook:** [`AirQuality.ipynb`](AirQuality.ipynb) renders directly on GitHub.
 
 **Start here:** the [notebook](AirQuality.ipynb) tells the whole story with charts.
 The **latest live outlook** is in

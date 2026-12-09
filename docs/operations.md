@@ -92,14 +92,13 @@ then to the bundled copy, and says which one it is showing.
 | How reliable is it? | The live record, the 2026 back-test and how good the flags were |
 | About the model | How it works and what it relies on |
 
-**Hosting:** The application is already deployed on **Cloudflare**. Its deployment
-configuration and public URL are managed outside this repository; do not create
-a second hosting service based on these instructions. The report server remains
-a Python Streamlit app (`app.py`), and the published forecast data is fetched
-from the GitHub `data` branch at runtime. When publishing a code update, use
-the existing Cloudflare deployment's build and release process, then verify its
-running version. Hosting must preserve Streamlit's interactive HTTP/WebSocket
-connections; a static HTML export is not equivalent to running `app.py`.
+**Hosting:** the dashboard runs on **Streamlit Community Cloud** from this
+repository (branch `main`, main file `app.py`, dependencies from
+`requirements.txt`). Community Cloud redeploys automatically when `main` changes,
+so a pushed code update goes live without a separate release step; check the app
+afterwards. No secrets are needed: the app fetches the published forecasts from
+the GitHub `data` branch at runtime, so new forecasts appear without a redeploy.
+The analysis notebook is not deployed; it renders directly on GitHub.
 
 ## Diagnosing source changes
 
