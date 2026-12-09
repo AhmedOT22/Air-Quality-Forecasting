@@ -43,6 +43,18 @@ class ExtensionTests(unittest.TestCase):
         self.assertTrue(np.isnan(values.loc["2026-10-31 02:00"]))
         self.assertEqual(info["rejected_missing_or_negative_readings"], 2)
 
+    def test_header_padding_is_normalized_without_reinterpreting_hours(self):
+        content = ontario_fixture([row("2026-10-30", [10] * 24)])
+        content = content.replace(b"H01,H02", b" H01 , H02 ")
+        values, info = read_ontario(content, "O3", "2026-10-30")
+        self.assertEqual(values.loc["2026-10-30 00:00"], 10)
+        self.assertEqual(info["valid_hours"], 24)
+
+    def test_unexpected_export_reports_diagnostic_not_fake_observations(self):
+        content = b"Temporarily unavailable\\nPlease try again later\\n"
+        with self.assertRaisesRegex(ValueError, "response starts"):
+            read_ontario(content, "O3", "2026-10-30")
+
     def test_conflicting_duplicate_dates_are_quarantined_not_averaged(self):
         content = ontario_fixture(
             [
