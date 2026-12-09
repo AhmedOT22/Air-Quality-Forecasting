@@ -31,8 +31,9 @@ on the `data` branch.
 
 ## Results
 
-The model was chosen on 2024–2025 and then tested once on **2026**, a year it never
-saw (January 1 to November 9, every model scored on the same days):
+The model was chosen on 2024–2025 and then tested once on the **2026 retrospective period** (January 1–November 9, with all models
+scored on the same days). The final selection rule excludes 2026, but earlier
+design experiments inspected it, so this is not a perfectly blind holdout:
 
 | Days ahead | This model | Previous model | Naive guess | Less error than naive | Right AQI category |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -48,7 +49,7 @@ as the latest known day", the standard benchmark a forecast has to beat.
 
 - **Flags caught 82% of days above AQI 50**, 86% one day ahead. About half of
   one-day flags and a third of longer-range flags were right, so a flag means "poorer
-  air is plausible, check again tomorrow", and no flag is reliable good news.
+  air is plausible, check again tomorrow"; no flag does **not** guarantee safe air.
 - **The chances mean what they say:** when the outlook gave a 25–50% chance of
   exceeding 50, it happened 35% of the time; above 75%, 81% of the time.
 - **The likely range held** 90–92% of outcomes at every horizon.
@@ -63,9 +64,9 @@ by 13% against the previous model; swapping the model type alone changed it by 2
 
 ![Average error on the validation years for each candidate](docs/images/model-ladder.png)
 
-**2. Wind, heat and season explain ordinary days.** On calm days 42% exceed AQI 50;
-on windy days 10%. Air from the south is about 12 points dirtier than air from the
-north. That is why the weather forecast for the target day is the main driver of the
+**2. Wind, heat and season explain ordinary days.** Among days with valid AQI, 46% of calm days exceed AQI 50;
+on windy days 10%. Days with southerly wind average about 12 AQI points higher than days with
+northerly wind; this association does not prove causation. That is why the weather forecast for the target day is the main driver of the
 outlook from two days out.
 
 ![Poor-air days by wind speed, wind direction and temperature](docs/images/weather-drivers.png)
