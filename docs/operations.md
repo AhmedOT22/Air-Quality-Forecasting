@@ -92,8 +92,28 @@ then to the bundled copy, and says which one it is showing.
 | How reliable is it? | The live record, the 2026 back-test and how good the flags were |
 | About the model | How it works and what it relies on |
 
-**Deploy on Streamlit Community Cloud:** create an app from this repository, branch
-`main`, main file `app.py`. No secrets are needed.
+**Hosting:** The application is already deployed on **Cloudflare**. Its deployment
+configuration and public URL are managed outside this repository; do not create
+a second hosting service based on these instructions. The report server remains
+a Python Streamlit app (`app.py`), and the published forecast data is fetched
+from the GitHub `data` branch at runtime. When publishing a code update, use
+the existing Cloudflare deployment's build and release process, then verify its
+running version. Hosting must preserve Streamlit's interactive HTTP/WebSocket
+connections; a static HTML export is not equivalent to running `app.py`.
+
+## Diagnosing source changes
+
+If the refresh job fails with `Unexpected Ontario hourly columns`, the Ontario
+historical-data endpoint returned something other than its expected 24-hour CSV
+export. This can be a temporary error response or a changed source schema.
+The ingestion pipeline retries malformed exports, and the final exception
+includes the reported header and a short response preview for diagnosis.
+
+Review the **Refresh, check freshness, issue and score** step in the failed
+GitHub Actions run. Verify the response and upstream export format before
+changing the parser. Do **not** invent missing hours, relax station/unit/time
+checks, or publish an old forecast as current. The last valid outlook remains
+available as an explicitly dated snapshot until a new refresh succeeds.
 
 ## Continuous integration
 
