@@ -31,7 +31,7 @@ def advice(row):
         return "Unhealthy-air alert: sensitive groups should plan to stay indoors"
     if row.get("p_moderate", 0) >= CUTOFFS["moderate"]:
         return "Heads-up: air may be Moderate; sensitive people take it easier"
-    return "Good day for outdoor plans"
+    return "No elevated-AQI flag; check official updates"
 
 
 st.set_page_config(
@@ -211,8 +211,11 @@ st.markdown(
 )
 state, reason = freshness(bundle)
 status = bundle["status"]
-if state in ["Historical snapshot", "Refresh blocked"]:
-    st.warning(f"{state} · {reason}")
+if state != "Current forecast":
+    st.warning(
+        f"{state} · {reason} The figures and downloads below are from an archived "
+        "forecast issuance, not a current outlook."
+    )
 else:
     st.caption(
         f"● {state}  ·  Updated {toronto_time(status['attempted_at'])}  ·  {bundle['source']}"
@@ -246,28 +249,31 @@ peak = primary.loc[primary.predicted_AQI.idxmax()]
 metrics = bundle.get("metrics", pd.DataFrame())
 scored = int(status.get("prospective_scores", 0))
 a, b, c, d = st.columns(4)
+is_current = state == "Current forecast"
 a.metric(
-    f"Forecast · {next_row.Date:%b %d}",
+    f"{'Forecast' if is_current else 'Archived forecast'} · {next_row.Date:%b %d}",
     f"{next_row.predicted_AQI:.0f}",
     category(int(np.floor(next_row.predicted_AQI + 0.5))),
     delta_color="off",
 )
 b.metric(
-    "Highest this week",
+    "Highest this week" if is_current else "Highest in archived outlook",
     f"{peak.predicted_AQI:.0f}",
     f"{peak.Date:%a, %b %d}",
     delta_color="off",
 )
 if has_chance:
-    flagged = primary.apply(advice, axis=1).ne("Good day for outdoor plans")
+    flagged = (primary.p_moderate >= CUTOFFS["moderate"]) | (
+        primary.p_unhealthy_sensitive >= CUTOFFS["unhealthy_sensitive"]
+    )
     c.metric(
-        f"Chance above 50 · {next_row.Date:%b %d}",
+        f"{'Chance' if is_current else 'Archived chance'} above 50 · {next_row.Date:%b %d}",
         f"{next_row.p_moderate:.0%}",
         "Moderate or worse",
         delta_color="off",
     )
     d.metric(
-        "Days flagged",
+        "Days flagged" if is_current else "Archived days flagged",
         f"{int(flagged.sum())} of {len(primary)}",
         "Heads-up or alert",
         delta_color="off",
@@ -342,7 +348,7 @@ with outlook:
         "The first day is issued the same morning, so it is left out of the live track record. The smoke-aware challenger is experimental and never replaces the main forecast automatically."
     )
     st.download_button(
-        "Download displayed forecasts",
+        "Download displayed forecasts" if is_current else "Download archived forecasts",
         primary.to_csv(index=False),
         "toronto-aqi-forecast.csv",
         "text/csv",
@@ -481,10 +487,11 @@ with performance:
             f"{MODEL_LABELS.get(alert['model'], alert['model'])} · horizon {alert['horizon']}: {alert['reason'].replace('_', ' ')}"
         )
     st.divider()
-    st.markdown(f"**Back-test on {RELEASE['test_year']}, a year the model never saw**")
+    st.markdown(f"**Retrospective evaluation on {RELEASE['test_year']}**")
     st.caption(
-        "The model was chosen on 2024–2025 and then scored once on "
-        f"{RELEASE['test_year']}. Every model is scored on the same days."
+        "Model selection used 2024–2025, with all candidates scored on matching "
+        f"{RELEASE['test_year']} dates. Earlier design experiments inspected the test "
+        "year, so this is not a perfectly blind holdout."
     )
     backtest = pd.read_csv(ROOT / "reports/model/test_metrics.csv")
     fig = go.Figure()
