@@ -110,10 +110,13 @@ SAME_DAY = ("PM25_AQI", "PM25_max_1h", "O3_max_1h", "NO2_max_1h")
 SAME_DAY_WINDOWS = ("PM25_evening", "O3_afternoon")
 PREVIOUS_DAY = ("PM25_AQI", "O3_AQI", "NO2_AQI")
 FORECAST_START = pd.Timestamp("2024-01-01")  # first day of the forecast-by-lead archive
-# Which AQI history an origin needs before it can be forecast. "strict" needed every
-# lag and a gap-free week, so one missing day blocked up to eight origins.
-HISTORY_RULE = "strict"
-MIN_WEEK_DAYS = {"strict": 7, "latest": 4, "any_recent": 4}
+# How much AQI history an origin needs before it can be forecast.
+# "latest" (used since model 2.1): the latest final AQI must exist, and the 7-day mean
+# needs at least 4 of 7 days; other gaps are left to the model. It blocks about 3% of
+# days. "strict" (models up to 2.0) also needed every lag and a gap-free week, so one
+# missing day blocked up to eight origins, 12-18% of days a year.
+HISTORY_RULE = "latest"
+MIN_WEEK_DAYS = {"strict": 7, "latest": 4}
 
 
 def build_features(frame, horizon, feature_set="history", inputs=None, fit_end=None):
@@ -143,8 +146,6 @@ def build_features(frame, horizon, feature_set="history", inputs=None, fit_end=N
     ).mean()
     history = features.columns.tolist()
     required = history if HISTORY_RULE == "strict" else [f"{prefix}_lag_0"]
-    if HISTORY_RULE == "any_recent":
-        required = []
     target_dates = frame.index + pd.Timedelta(days=horizon)
     angle = 2 * np.pi * target_dates.dayofyear / 365.25
     features["target_day_sin"] = np.sin(angle)
@@ -186,12 +187,9 @@ def build_features(frame, horizon, feature_set="history", inputs=None, fit_end=N
             features[name] = cams[name].to_numpy() if reach else np.nan
         origin = inputs.cams_for(frame.index)["cams_pm25"].to_numpy()
         features["cams_pm25_origin"] = origin if reach else np.nan
-    # All pollution history must be observed; targets are never filled. Other
-    # gaps are left for the model (training-only median, or native handling).
+    # Targets are never filled. Required inputs must be observed; other gaps are left
+    # to the model (training-only median imputation, or native handling).
     eligible = features[required].notna().all(axis=1)
-    if HISTORY_RULE == "any_recent":
-        recent = features[[f"{prefix}_lag_0", f"{prefix}_lag_1"]].notna().any(axis=1)
-        eligible &= recent
     return features, lag_columns, eligible, required
 
 

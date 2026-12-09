@@ -221,3 +221,23 @@ class OperationsTests(unittest.TestCase):
             self.assertEqual(status["publication_status"], "blocked")
             self.assertIn("Stale daily input", status["error"])
         self.assertFalse(issubclass(OSError, PublicationBlocked))
+
+    def test_an_older_missing_day_no_longer_blocks_a_forecast(self):
+        manifest = {
+            "latest_pollution_hour_est": str(
+                self.now.tz_localize(None) - pd.Timedelta(hours=2)
+            )
+        }
+        gap = self.frame.copy()
+        # A week-old gap used to block this origin and the seven after it.
+        gap.iloc[-6, gap.columns.get_loc("AQI")] = np.nan
+        freshness(gap, manifest, self.now)
+        history, new = issue(
+            gap, CONFIG, {"input_sha256": "a"}, self.now, self.history, "code"
+        )
+        self.assertEqual(len(new), 7)
+        self.assertTrue(new.predicted_AQI.notna().all())
+        # The latest final AQI is still required.
+        gap.iloc[-2, gap.columns.get_loc("AQI")] = np.nan
+        with self.assertRaises(PublicationBlocked):
+            freshness(gap, manifest, self.now)

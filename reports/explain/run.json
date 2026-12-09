@@ -12,8 +12,8 @@
   "config": {
     "family": "boosting",
     "features": "forecast",
-    "name": "boosting_forecast_leaf10",
-    "leaf": 10
+    "name": "boosting_forecast_leaf40",
+    "leaf": 40
   },
   "fit_end": "2025-12-31",
   "evaluation": "2025-12-31 onward (the test year)",

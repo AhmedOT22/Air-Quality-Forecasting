@@ -12,7 +12,7 @@ change the model or data. It runs `python -m airquality refresh`, which:
    dataset is never modified.
 2. **Validates** them with the same data contract as the research dataset.
 3. **Checks freshness:** the last complete day must be yesterday, pollution readings
-   under six hours old, weather complete, and the required AQI history present.
+   under six hours old, weather complete, and the latest final AQI present (older gaps are tolerated).
 4. **Fetches forecast inputs:** the weather forecast for the next seven days
    (required) and the CAMS forecast (for the challenger only).
 5. **Refits** the frozen model configuration on all available history and issues

@@ -42,30 +42,33 @@ this is not a perfectly blind holdout:
 
 | Days ahead | This model | Previous model | Naive guess | Less error than naive | Right AQI category |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | **8.8** | 11.7 | 16.2 | **45%** | **84%** (naive 69%) |
-| 3 | **10.9** | 12.5 | 17.4 | **37%** | **76%** (naive 66%) |
-| 5 | **11.7** | 13.2 | 17.6 | **34%** | **79%** (naive 65%) |
-| 7 | **12.3** | 13.2 | 18.8 | **35%** | **76%** (naive 66%) |
+| 1 | **8.5** | 11.6 | 15.4 | **45%** | **85%** (naive 71%) |
+| 3 | **10.6** | 12.6 | 16.8 | **37%** | **78%** (naive 68%) |
+| 5 | **11.5** | 13.0 | 16.8 | **32%** | **79%** (naive 69%) |
+| 7 | **11.6** | 12.9 | 17.9 | **35%** | **79%** (naive 68%) |
 
 Errors are the average miss in AQI points (lower is better). The naive guess is "same
-as the latest known day", the standard benchmark a forecast has to beat.
+as the latest known day", the standard benchmark a forecast has to beat. Each
+horizon is scored on 275–286 days: a forecast needs only the latest final AQI, so
+about 3% of days cannot be forecast.
 
 **As a decision aid (2026):**
 
-- **Flags caught 82% of days above AQI 50**, 86% one day ahead. About half of
-  one-day flags and a third of longer-range flags were right, so a flag means "poorer
+- **Flags caught 81% of days above AQI 50**, 82% one day ahead. Under half of
+  one-day flags and about a third of longer-range flags were right, so a flag means "poorer
   air is plausible, check again tomorrow"; no flag does **not** guarantee safe air.
 - **The chances mean what they say:** when the outlook gave a 25–50% chance of
-  exceeding 50, it happened 35% of the time; above 75%, 81% of the time.
-- **The likely range held** 90–92% of outcomes at every horizon.
-- **Days above 100:** 3 of 4 were flagged the day before with no false alarms, and
-  none two or more days ahead (see Limits).
+  exceeding 50, it happened 34% of the time; above 75%, 78% of the time.
+- **The likely range held** 89–92% of outcomes at every horizon.
+- **Days above 100:** all four got a heads-up flag, but none got the stronger
+  above-100 alert at any horizon, because the model forecast about 78 on the worst
+  smoke days (see Limits).
 
 ## What the study found
 
 **1. Better inputs beat better algorithms.** Each step up this ladder is a new
 input, not a fancier model. Readings already in hand and a weather forecast cut error
-by 13% against the previous model; swapping the model type alone changed it by 2–4%.
+by 15% against the previous model; swapping the model type alone changed it by 2–4%.
 
 ![Average error on the validation years for each candidate](docs/images/model-ladder.png)
 
@@ -78,7 +81,7 @@ prove causation. Forecast weather is an important input from two days ahead.
 
 **3. Tomorrow depends on today's fine particles.** The latest day's PM2.5 is known
 before its final AQI is (ozone is averaged past midnight). Using it cut one-day error
-by about 18%.
+by about 19%.
 
 **4. Smoke coincides with almost every extreme day, and is the limit.** 15 of the
 19 days above AQI 100 since 2020 had smoke reported at Pearson airport that day or
@@ -88,7 +91,7 @@ most a day ahead.
 ![2026 one-day forecasts against observed AQI](docs/images/forecast-vs-observed.png)
 
 **5. A smoke forecast is the next real gain.** Adding the European CAMS air-quality
-forecast cut back-test error further (9.6 against 11.1), but its archive only keeps
+forecast cut back-test error further (9.3 against 10.7), but its archive only keeps
 near-term values, so that figure is an upper bound. It runs live as a challenger, and
 the refresh records real CAMS forecasts by lead time so honest evidence builds up.
 

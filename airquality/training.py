@@ -32,7 +32,7 @@ from airquality.contract import validate
 from airquality.features import build_features, seasonal_lag
 from airquality.forecast_inputs import ForecastInputs
 
-MODEL_VERSION = "2.0"  # bump deliberately when the model's behaviour changes
+MODEL_VERSION = "2.1"  # bump deliberately when the model's behaviour changes
 HORIZONS = range(1, 8)
 VALIDATION_YEARS = (2024, 2025)
 TEST_YEAR = 2026
@@ -207,6 +207,8 @@ def forward(frame, config, inputs=None):
                 raise ValueError("Latest completed origin lacks required AQI history")
             lag = 1 if config["family"] == "persistence" else seasonal_lag(h, 1)
             prediction = float(frame.AQI.iloc[-1 - lag])
+            if np.isnan(prediction):
+                raise ValueError("The baseline's reference day has no AQI")
         else:
             model, features, eligible, _, _ = fit(frame, origin, h, config, inputs)
             if not eligible.iloc[-1]:

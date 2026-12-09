@@ -1,5 +1,5 @@
 {
-  "model_version": "2.0",
+  "model_version": "2.1",
   "dataset_lock": {
     "contract_version": 1,
     "input": "daily_aqi_latest.csv",
@@ -13,8 +13,8 @@
   "selected_config": {
     "family": "boosting",
     "features": "forecast",
-    "name": "boosting_forecast_leaf10",
-    "leaf": 10
+    "name": "boosting_forecast_leaf40",
+    "leaf": 40
   },
   "candidate_winner": {
     "name": "boosting_forecast",

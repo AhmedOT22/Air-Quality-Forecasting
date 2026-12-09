@@ -12,8 +12,8 @@
   "config": {
     "family": "boosting",
     "features": "forecast",
-    "name": "boosting_forecast_leaf10",
-    "leaf": 10
+    "name": "boosting_forecast_leaf40",
+    "leaf": 40
   },
   "method": "Rolling split conformal: finite-sample 90% quantile of absolute out-of-sample errors in the trailing 180 days, per horizon; lower bound at zero",
   "residual_stream": "Yearly chronological refits 2024-2026 (fit through the prior year)",

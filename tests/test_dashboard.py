@@ -1,6 +1,7 @@
 """Data freshness, safe fallback and real Streamlit interaction tests."""
 
 import copy
+import json
 import os
 import unittest
 from pathlib import Path
@@ -246,10 +247,14 @@ class DashboardUITests(unittest.TestCase):
 
     def test_ledger_from_before_the_model_release_still_renders(self):
         bundle = local_bundle()
+        release = json.loads((ROOT / "reports/model/run.json").read_text())
+        primary = release["selected_config"]["name"]
         forecast = bundle["forecast"]
-        bundle["forecast"] = forecast.assign(
-            model=forecast.model.replace(forecast.model.iloc[0], "ridge_1")
-        ).drop(columns=["p_moderate", "p_unhealthy_sensitive"])
+        # A ledger written before this release: only earlier models, no chances.
+        earlier = forecast.loc[forecast.model.eq(primary)].assign(model="ridge_1")
+        bundle["forecast"] = earlier.drop(
+            columns=["p_moderate", "p_unhealthy_sensitive"]
+        )
         with patch("airquality.dashboard_data.load_bundle", return_value=bundle):
             app = self.app()
         self.assertTrue(
