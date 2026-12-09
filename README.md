@@ -123,7 +123,7 @@ the refresh records real CAMS forecasts by lead time so honest evidence builds u
 - **Built for production.** Each forecast is recorded once and never overwritten,
   unready inputs block publication instead of reusing old data, and each forecast
   carries a model version that changes only when the model does.
-- **Tested.** 75 unit and integration tests; CI re-runs the pipeline and the notebook.
+- **Tested.** Automated unit, integration and dashboard checks; CI re-runs the pipeline and the notebook.
 
 ## Run it
 
