@@ -5,6 +5,7 @@ import csv
 import hashlib
 import io
 import json
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode
@@ -61,8 +62,14 @@ def read_ontario(content, pollutant, end):
         ),
         None,
     )
-    if header is None or rows[header][3:27] != HOURS:
-        raise ValueError("Unexpected Ontario hourly columns")
+    if header is None or [part.strip() for part in rows[header][3:27]] != HOURS:
+        actual = rows[header][:27] if header is not None else []
+        preview = content[:180].decode("utf-8-sig", errors="replace")
+        preview = " ".join(preview.split())[:120]
+        raise ValueError(
+            "Unexpected Ontario hourly columns "
+            f"for {pollutant}: header={actual!r}; response starts {preview!r}"
+        )
     preamble = {row[0]: row[1].strip() for row in rows[:header] if len(row) >= 2}
     unit = "micrograms per cubic metre" if pollutant == "PM25" else "parts per billion"
     if unit not in preamble.get("Unit", ""):
@@ -220,8 +227,18 @@ def extend(end=None, raw_dir="data/raw", output_dir="data/processed", refresh=Fa
         url = ontario_url(pollutant, end)
         # Names include the requested endpoint so frozen exports are reproducible.
         path = raw / "ontario" / f"{pollutant}_2020_{end.date()}.csv"
-        content, record = download(url, path, refresh)
-        recent, info = read_ontario(content, pollutant, end)
+        # The upstream export occasionally returns a non-CSV response without an
+        # HTTP error. Retry only malformed hourly headers; never bypass station,
+        # unit, time-basis or data-quality validation.
+        for attempt in range(3):
+            content, record = download(url, path, refresh=refresh or attempt > 0)
+            try:
+                recent, info = read_ontario(content, pollutant, end)
+                break
+            except ValueError as error:
+                if "Unexpected Ontario hourly columns" not in str(error) or attempt == 2:
+                    raise
+                time.sleep(attempt + 1)
         sources.append(record)
         quality.append(info)
         paired = (
