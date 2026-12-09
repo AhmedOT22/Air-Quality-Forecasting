@@ -70,6 +70,8 @@ def read_ontario(content, pollutant, end):
             "Unexpected Ontario hourly columns "
             f"for {pollutant}: header={actual!r}; response starts {preview!r}"
         )
+    # Normalize harmless CSV header padding after validating all 24 hours.
+    rows[header] = [cell.strip() for cell in rows[header]]
     preamble = {row[0]: row[1].strip() for row in rows[:header] if len(row) >= 2}
     unit = "micrograms per cubic metre" if pollutant == "PM25" else "parts per billion"
     if unit not in preamble.get("Unit", ""):
