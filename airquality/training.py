@@ -113,6 +113,8 @@ def evaluate(frame, fit_end, evaluation_end, configs, horizons=HORIZONS, inputs=
         for config in configs:
             if config["family"] in BASELINES:
                 _, _, eligible, _ = build_features(frame, h, "history")
+                lag = 1 if config["family"] == "persistence" else seasonal_lag(h, 1)
+                eligible = eligible & frame.AQI.shift(lag).notna()
             else:
                 fitted[config["name"]] = fit(frame, fit_end, h, config, inputs)
                 eligible = fitted[config["name"]][2]

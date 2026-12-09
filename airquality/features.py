@@ -110,6 +110,10 @@ SAME_DAY = ("PM25_AQI", "PM25_max_1h", "O3_max_1h", "NO2_max_1h")
 SAME_DAY_WINDOWS = ("PM25_evening", "O3_afternoon")
 PREVIOUS_DAY = ("PM25_AQI", "O3_AQI", "NO2_AQI")
 FORECAST_START = pd.Timestamp("2024-01-01")  # first day of the forecast-by-lead archive
+# Which AQI history an origin needs before it can be forecast. "strict" needed every
+# lag and a gap-free week, so one missing day blocked up to eight origins.
+HISTORY_RULE = "strict"
+MIN_WEEK_DAYS = {"strict": 7, "latest": 4, "any_recent": 4}
 
 
 def build_features(frame, horizon, feature_set="history", inputs=None, fit_end=None):
@@ -134,8 +138,13 @@ def build_features(frame, horizon, feature_set="history", inputs=None, fit_end=N
     features = pd.DataFrame(index=frame.index)
     for lag in LAGS:
         features[f"{prefix}_lag_{lag}"] = available.shift(lag)
-    features[f"{prefix}_mean_7d"] = available.rolling(7, min_periods=7).mean()
-    required = features.columns.tolist()
+    features[f"{prefix}_mean_7d"] = available.rolling(
+        7, min_periods=MIN_WEEK_DAYS[HISTORY_RULE]
+    ).mean()
+    history = features.columns.tolist()
+    required = history if HISTORY_RULE == "strict" else [f"{prefix}_lag_0"]
+    if HISTORY_RULE == "any_recent":
+        required = []
     target_dates = frame.index + pd.Timedelta(days=horizon)
     angle = 2 * np.pi * target_dates.dayofyear / 365.25
     features["target_day_sin"] = np.sin(angle)
@@ -180,6 +189,9 @@ def build_features(frame, horizon, feature_set="history", inputs=None, fit_end=N
     # All pollution history must be observed; targets are never filled. Other
     # gaps are left for the model (training-only median, or native handling).
     eligible = features[required].notna().all(axis=1)
+    if HISTORY_RULE == "any_recent":
+        recent = features[[f"{prefix}_lag_0", f"{prefix}_lag_1"]].notna().any(axis=1)
+        eligible &= recent
     return features, lag_columns, eligible, required
 
 
