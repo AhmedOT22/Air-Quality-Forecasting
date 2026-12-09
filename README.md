@@ -80,9 +80,9 @@ prove causation. Forecast weather is an important input from two days ahead.
 before its final AQI is (ozone is averaged past midnight). Using it cut one-day error
 by about 18%.
 
-**4. Wildfire smoke explains the extremes, and is the limit.** 15 of the 19 days
-above AQI 100 since 2020 had smoke reported at Pearson airport that day or the day
-before. Smoke arrives from hundreds of kilometres away, so local readings show it at
+**4. Smoke coincides with almost every extreme day, and is the limit.** 15 of the
+19 days above AQI 100 since 2020 had smoke reported at Pearson airport that day or
+the day before. Smoke arrives from hundreds of kilometres away, so local readings show it at
 most a day ahead.
 
 ![2026 one-day forecasts against observed AQI](docs/images/forecast-vs-observed.png)

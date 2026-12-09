@@ -89,7 +89,8 @@ again; it resumes from the last stored day.
 - **Visibility, dew point, wind vector and smoke hours as model inputs.** They did
   not reduce validation error once same-day pollutant readings were in, so they are
   kept for analysis only. Smoke hours are too rare (19 days in seven years) to learn
-  from, but they explain 15 of the 19 days above AQI 100.
+  from, but 15 of the 19 days above AQI 100 coincided with smoke reported that day
+  or the day before.
 - **Forecast rain, cloud, sunshine and wind direction.** Not collected: the
   provider's rate limit made a multi-year pull impractical in this revision, and the
   archive has no boundary-layer height. Worth revisiting.
