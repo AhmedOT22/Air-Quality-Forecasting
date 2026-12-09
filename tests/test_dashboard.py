@@ -222,6 +222,20 @@ class DashboardUITests(unittest.TestCase):
         self.assertTrue(any("Refresh blocked" in w.value for w in app.warning))
         self.assertFalse(app.exception)
 
+    def test_archived_forecasts_and_retrospective_limits_are_explicit(self):
+        app = self.app()
+        self.assertTrue(
+            any("Archived forecast" in metric.label for metric in app.metric)
+        )
+        self.assertTrue(
+            any("not a current outlook" in warning.value for warning in app.warning)
+        )
+        self.assertTrue(
+            any("not a perfectly blind holdout" in note.value for note in app.caption)
+        )
+        guidance = app.dataframe[0].value["What to do"]
+        self.assertFalse(guidance.str.contains("Good day for outdoor plans").any())
+
     def test_outlook_shows_chances_and_guidance_for_each_day(self):
         app = self.app()
         table = app.dataframe[0].value
