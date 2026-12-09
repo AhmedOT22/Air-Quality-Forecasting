@@ -7,6 +7,8 @@ and when to change your plans.**
 
 Python · pandas · scikit-learn · Streamlit · GitHub Actions
 
+**[Open the live dashboard](https://air-quality-forecasting1111.streamlit.app/)** · [Read the analysis notebook](AirQuality.ipynb)
+
 ![Dashboard: the 7-day outlook with likely range, chance of poor air and guidance](docs/images/dashboard.png)
 
 ## The problem
@@ -25,7 +27,8 @@ ahead** and turns each forecast into a decision aid:
 It refreshes itself twice a day, records every forecast permanently, and scores each
 one once the real value is known.
 
-**Live dashboard:** the Streamlit app (`app.py`) runs on Streamlit Community Cloud.
+**Live dashboard:** [air-quality-forecasting1111.streamlit.app](https://air-quality-forecasting1111.streamlit.app/) (Streamlit
+Community Cloud, running `app.py`).
 **Notebook:** [`AirQuality.ipynb`](AirQuality.ipynb) renders directly on GitHub.
 
 **Start here:** the [notebook](AirQuality.ipynb) tells the whole story with charts.
