@@ -1,10 +1,10 @@
 {
-  "attempted_at": "2026-12-17T17:13:15.846581+00:00",
+  "attempted_at": "2026-12-17T21:14:16.083665+00:00",
   "publication_status": "current",
   "contract_version": 1,
   "origin": "2026-12-16",
-  "pollution_age_hours": 1.2290679825,
-  "issued_rows": 14,
+  "pollution_age_hours": 1.244733397777778,
+  "issued_rows": 0,
   "prospective_scores": 286,
   "challenger_status": "issued",
   "input_sha256": "0c6af39839ac58132066265d6b2b29e8ddde99329b3d5198d2d122f7fbca85de",
