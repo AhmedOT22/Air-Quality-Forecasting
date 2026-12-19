@@ -104,7 +104,7 @@
   "start": "2020-01-01",
   "end": "2026-12-18",
   "requested_ontario_end": "2026-12-19",
-  "latest_pollution_hour_est": "2026-12-19 09:00:00",
+  "latest_pollution_hour_est": "2026-12-19 13:00:00",
   "time_basis": "Fixed local standard time UTC-5, hour-ending intervals stored at interval starts",
   "source_priority": "NAPS 2020-2024 including its gaps; Ontario from 2025 onward; no overlap averaging",
   "ontario_station_id": "35125",
@@ -124,7 +124,7 @@
         "2026-09-05"
       ],
       "rejected_missing_or_negative_readings": 522,
-      "valid_hours": 60208,
+      "valid_hours": 60212,
       "units": "micrograms per cubic metre",
       "time_basis": "Hour-ending intervals in fixed EST (UTC-5), per CSV footer"
     },
@@ -141,7 +141,7 @@
         "2026-09-05"
       ],
       "rejected_missing_or_negative_readings": 831,
-      "valid_hours": 59899,
+      "valid_hours": 59903,
       "units": "parts per billion",
       "time_basis": "Hour-ending intervals in fixed EST (UTC-5), per CSV footer"
     },
@@ -158,7 +158,7 @@
         "2026-09-05"
       ],
       "rejected_missing_or_negative_readings": 868,
-      "valid_hours": 59862,
+      "valid_hours": 59866,
       "units": "parts per billion",
       "time_basis": "Hour-ending intervals in fixed EST (UTC-5), per CSV footer"
     },
@@ -175,7 +175,7 @@
         "2026-09-05"
       ],
       "rejected_missing_or_negative_readings": 2195,
-      "valid_hours": 58535,
+      "valid_hours": 58539,
       "units": "parts per billion",
       "time_basis": "Hour-ending intervals in fixed EST (UTC-5), per CSV footer"
     }
@@ -240,7 +240,7 @@
     }
   },
   "hourly_file": "hourly_pollution_2020_latest.csv.gz",
-  "hourly_sha256": "58dc1d81ca413c530c9d0208fff112d50e1e637cf57ea61aba51e12c8f1d4b94",
+  "hourly_sha256": "1135105ef555f01e10c3674adf94bf15d1f54748a1d8af65fa647cc3ab4693e3",
   "prepared_sha256": "9b1bea65d16cc60465808621a7cadb521a12512d5d2fbdb9da3cc2e2598b7cc8",
   "sources": [
     {
@@ -434,31 +434,31 @@
     },
     {
       "url": "https://www.airqualityontario.com/history/searchResults.php?page=CSV&s_categoryId=Personal&s_stationId=35125&s_pollutantId=124&s_startDate=2020-01-01&s_endDate=2026-12-19&s_reportType=CSV",
-      "sha256": "4c2597623046450b21a78ffc54a9a664595f7725a58a724a26fd79380a572bf5",
-      "downloaded_at": "2026-12-19T15:54:52.976749+00:00",
+      "sha256": "5b37d82c8937ac074e266387c51169a43fd8f8320b3afad58c5ec2ceb3c17553",
+      "downloaded_at": "2026-12-19T20:16:12.293865+00:00",
       "last_modified": null,
-      "bytes": 247342
+      "bytes": 247350
     },
     {
       "url": "https://www.airqualityontario.com/history/searchResults.php?page=CSV&s_categoryId=Personal&s_stationId=35125&s_pollutantId=122&s_startDate=2020-01-01&s_endDate=2026-12-19&s_reportType=CSV",
-      "sha256": "0e6db1b3138c299ab49d2c9e87a8cab87e9e9e805e01d250fc42b077ffcacd58",
-      "downloaded_at": "2026-12-19T15:54:57.897728+00:00",
+      "sha256": "a372e6c57d8e5485d561e59f8429387ef6386bd8b34d90c17e97451da33098a9",
+      "downloaded_at": "2026-12-19T20:16:16.858025+00:00",
       "last_modified": null,
-      "bytes": 236024
+      "bytes": 236036
     },
     {
       "url": "https://www.airqualityontario.com/history/searchResults.php?page=CSV&s_categoryId=Personal&s_stationId=35125&s_pollutantId=36&s_startDate=2020-01-01&s_endDate=2026-12-19&s_reportType=CSV",
-      "sha256": "0701e10e100bc6e8523887628ab453edf91d7f31cc4ef946224e8d412eaa3967",
-      "downloaded_at": "2026-12-19T15:55:02.584617+00:00",
+      "sha256": "a2e6cbc120fc8c60ce312009bcf98a2fa1682f8ff520d045e424bf1c66b26dd7",
+      "downloaded_at": "2026-12-19T20:16:21.060754+00:00",
       "last_modified": null,
-      "bytes": 355239
+      "bytes": 355259
     },
     {
       "url": "https://www.airqualityontario.com/history/searchResults.php?page=CSV&s_categoryId=Personal&s_stationId=35125&s_pollutantId=9&s_startDate=2020-01-01&s_endDate=2026-12-19&s_reportType=CSV",
-      "sha256": "b8c034fd82f2b16f1f6f7c13a1896df2fde86c29fb046fb7190000b55652ac53",
-      "downloaded_at": "2026-12-19T15:55:07.164733+00:00",
+      "sha256": "142dc713c71bb5d99d15d69a8b0d25b71fbeec72f64ad0f3e708bb959ef378fe",
+      "downloaded_at": "2026-12-19T20:16:24.995594+00:00",
       "last_modified": null,
-      "bytes": 285530
+      "bytes": 285546
     },
     {
       "url": "https://api.weather.gc.ca/collections/climate-hourly/items?f=json&CLIMATE_IDENTIFIER=6158731&LOCAL_YEAR=2020&limit=10000&properties=CLIMATE_IDENTIFIER%2CLOCAL_DATE%2CTEMP%2CTEMP_FLAG%2CRELATIVE_HUMIDITY%2CRELATIVE_HUMIDITY_FLAG%2CWIND_SPEED%2CWIND_SPEED_FLAG%2CSTATION_PRESSURE%2CSTATION_PRESSURE_FLAG%2CDEW_POINT_TEMP%2CDEW_POINT_TEMP_FLAG%2CVISIBILITY%2CVISIBILITY_FLAG%2CWIND_DIRECTION%2CWIND_DIRECTION_FLAG%2CWEATHER_ENG_DESC",
@@ -497,18 +497,18 @@
     },
     {
       "url": "https://api.weather.gc.ca/collections/climate-hourly/items?f=json&CLIMATE_IDENTIFIER=6158731&LOCAL_YEAR=2025&limit=10000&properties=CLIMATE_IDENTIFIER%2CLOCAL_DATE%2CTEMP%2CTEMP_FLAG%2CRELATIVE_HUMIDITY%2CRELATIVE_HUMIDITY_FLAG%2CWIND_SPEED%2CWIND_SPEED_FLAG%2CSTATION_PRESSURE%2CSTATION_PRESSURE_FLAG%2CDEW_POINT_TEMP%2CDEW_POINT_TEMP_FLAG%2CVISIBILITY%2CVISIBILITY_FLAG%2CWIND_DIRECTION%2CWIND_DIRECTION_FLAG%2CWEATHER_ENG_DESC",
-      "sha256": "2b43ce628f140fe04703c45781c87462884eb9f15e0427f20464308bee56bece",
-      "downloaded_at": "2026-12-19T15:55:12.823385+00:00",
+      "sha256": "eed0acc9dde4f5a8506950c6466e72b5581fa119344e9b5ce2389199fb8f6e0b",
+      "downloaded_at": "2026-12-19T20:16:27.137556+00:00",
       "last_modified": null,
       "bytes": 4789276
     },
     {
       "url": "https://api.weather.gc.ca/collections/climate-hourly/items?f=json&CLIMATE_IDENTIFIER=6158731&LOCAL_YEAR=2026&limit=10000&properties=CLIMATE_IDENTIFIER%2CLOCAL_DATE%2CTEMP%2CTEMP_FLAG%2CRELATIVE_HUMIDITY%2CRELATIVE_HUMIDITY_FLAG%2CWIND_SPEED%2CWIND_SPEED_FLAG%2CSTATION_PRESSURE%2CSTATION_PRESSURE_FLAG%2CDEW_POINT_TEMP%2CDEW_POINT_TEMP_FLAG%2CVISIBILITY%2CVISIBILITY_FLAG%2CWIND_DIRECTION%2CWIND_DIRECTION_FLAG%2CWEATHER_ENG_DESC",
-      "sha256": "3dcda959d5dd922090ec48d520466fdb61e36a09b87d1497de6661589e459b7e",
-      "downloaded_at": "2026-12-19T15:55:14.862712+00:00",
+      "sha256": "b950c623e1a3de9885eb7711b912f704a769548774c950bace6287e609536191",
+      "downloaded_at": "2026-12-19T20:16:28.535704+00:00",
       "last_modified": null,
       "bytes": 4614741
     }
   ],
-  "prepared_at": "2026-12-19T15:55:15.824783+00:00"
+  "prepared_at": "2026-12-19T20:16:29.412902+00:00"
 }
