@@ -1,12 +1,6 @@
 {
-  "attempted_at": "2026-12-21T20:14:49.590616+00:00",
-  "publication_status": "current",
+  "attempted_at": "2026-12-22T17:58:47.129185+00:00",
+  "publication_status": "blocked",
   "contract_version": 1,
-  "origin": "2026-12-20",
-  "pollution_age_hours": 1.2536511963888888,
-  "issued_rows": 14,
-  "prospective_scores": 312,
-  "challenger_status": "issued",
-  "input_sha256": "b850f84fa1ddcdafa63cca0a80be0367516c0bea4d780008b7cb1ec64815a6e3",
-  "note": "First issuance retained; same-day forecasts excluded from prospective metrics; unverified truth can be revised"
+  "error": "PublicationBlocked: Latest origin lacks required AQI history; no stale-origin fallback"
 }
