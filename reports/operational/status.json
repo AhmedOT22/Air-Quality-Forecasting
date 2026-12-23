@@ -1,5 +1,5 @@
 {
-  "attempted_at": "2026-12-22T17:58:47.129185+00:00",
+  "attempted_at": "2026-12-23T17:54:22.053801+00:00",
   "publication_status": "blocked",
   "contract_version": 1,
   "error": "PublicationBlocked: Latest origin lacks required AQI history; no stale-origin fallback"
