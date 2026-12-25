@@ -2,18 +2,18 @@
   "attribution": "Open-Meteo.com (CC BY 4.0); CAMS",
   "archive": "extended to the origin day",
   "weather_source": {
-    "url": "https://api.open-meteo.com/v1/forecast?latitude=43.67667&longitude=-79.63056&start_date=2026-12-24&end_date=2026-12-30&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Csurface_pressure&timezone=Etc%2FGMT%2B5&wind_speed_unit=kmh",
-    "sha256": "3710774249a0017d0c559e40d4d432b4d279a96cc7dbee2435b3e093f4b7fd2f",
-    "downloaded_at": "2026-12-24T17:44:25.658058+00:00",
+    "url": "https://api.open-meteo.com/v1/forecast?latitude=43.67667&longitude=-79.63056&start_date=2026-12-25&end_date=2026-12-31&hourly=temperature_2m%2Crelative_humidity_2m%2Cwind_speed_10m%2Csurface_pressure&timezone=Etc%2FGMT%2B5&wind_speed_unit=kmh",
+    "sha256": "0d56c94da17ae10551e7d85b2deae947655d771417ac7ff489476b588c5ce2f9",
+    "downloaded_at": "2026-12-25T17:45:24.561454+00:00",
     "last_modified": null,
-    "bytes": 6741
+    "bytes": 6693
   },
   "cams_source": {
     "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=43.709444&longitude=-79.5435&hourly=pm2_5%2Cozone%2Caerosol_optical_depth&timezone=Etc%2FGMT%2B5&forecast_days=7",
-    "sha256": "48cb5580cc302647bc83294091aec47150af551708b246381a581b7cd6dad00f",
-    "downloaded_at": "2026-12-24T17:44:26.374342+00:00",
+    "sha256": "5a8f2a66f9e40e58362a08ff2e1b200fc03d208de44b68a3921ad86538b68060",
+    "downloaded_at": "2026-12-25T17:45:25.037341+00:00",
     "last_modified": null,
-    "bytes": 5961
+    "bytes": 5975
   },
   "challenger": "issued"
 }

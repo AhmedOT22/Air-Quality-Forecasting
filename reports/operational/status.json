@@ -1,12 +1,12 @@
 {
-  "attempted_at": "2026-12-24T17:43:57.870514+00:00",
+  "attempted_at": "2026-12-25T17:44:59.743846+00:00",
   "publication_status": "current",
   "contract_version": 1,
-  "origin": "2026-12-23",
-  "pollution_age_hours": 0.7397039077777778,
+  "origin": "2026-12-24",
+  "pollution_age_hours": 0.7562679405555556,
   "issued_rows": 14,
-  "prospective_scores": 322,
+  "prospective_scores": 332,
   "challenger_status": "issued",
-  "input_sha256": "cfa20365334105c4328d2506e1248019d52f9503c47cd430ae2d9d803cf327dc",
+  "input_sha256": "f1683a27224753cfca1cb21862ed3e6e27f32d2096b6d2b89fbb92f3ef335b97",
   "note": "First issuance retained; same-day forecasts excluded from prospective metrics; unverified truth can be revised"
 }
