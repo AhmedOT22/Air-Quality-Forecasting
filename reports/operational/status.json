@@ -1,6 +1,12 @@
 {
-  "attempted_at": "2026-12-31T18:45:05.488210+00:00",
-  "publication_status": "blocked",
+  "attempted_at": "2027-01-01T18:52:02.054922+00:00",
+  "publication_status": "current",
   "contract_version": 1,
-  "error": "HTTPError: HTTP Error 429: Too Many Requests"
+  "origin": "2026-12-31",
+  "pollution_age_hours": 0.8735193419444445,
+  "issued_rows": 14,
+  "prospective_scores": 394,
+  "challenger_status": "issued",
+  "input_sha256": "b38b4e0d79c059ee7eab7734e38f24bdd0ae3b914355694ee86570740da89fcd",
+  "note": "First issuance retained; same-day forecasts excluded from prospective metrics; unverified truth can be revised"
 }
